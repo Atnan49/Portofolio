@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { PORTFOLIO_PROFILE } from "../data/portfolio";
+import { scrollToPortfolioAnchor } from "../lib/gsap";
 
 interface MobileMenuDialogProps {
   open: boolean;
@@ -130,12 +131,16 @@ export function MobileMenuDialog({ open, onClose }: MobileMenuDialogProps) {
     };
   }, [onClose]);
 
-  const handleNavigate = () => {
+  const handleNavigate = (href?: string) => {
     const dialog = dialogRef.current;
     if (dialog) {
-      void closeAnimated(dialog).then(onClose);
+      void closeAnimated(dialog).then(() => {
+        onClose();
+        if (href) scrollToPortfolioAnchor(href);
+      });
     } else {
       onClose();
+      if (href) scrollToPortfolioAnchor(href);
     }
   };
 
@@ -153,7 +158,7 @@ export function MobileMenuDialog({ open, onClose }: MobileMenuDialogProps) {
           </h2>
           <button
             type="button"
-            onClick={handleNavigate}
+            onClick={() => handleNavigate()}
             aria-label="Tutup menu navigasi"
             className="inline-flex min-h-11 min-w-11 items-center justify-center rounded border border-[#737373] px-3 text-sm font-semibold text-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-[#FAFAFA] dark:text-[#FAFAFA] dark:hover:bg-[#FAFAFA] dark:hover:text-[#0A0A0A]"
           >
@@ -166,7 +171,10 @@ export function MobileMenuDialog({ open, onClose }: MobileMenuDialogProps) {
             <a
               key={link.href}
               href={link.href}
-              onClick={handleNavigate}
+              onClick={(event) => {
+                event.preventDefault();
+                handleNavigate(link.href);
+              }}
               className="flex min-h-12 items-center font-serif text-2xl font-medium text-[#0A0A0A] transition-opacity hover:opacity-70 dark:text-[#FAFAFA]"
             >
               {link.label}

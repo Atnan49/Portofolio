@@ -8,6 +8,10 @@ import { AboutSection } from "./components/AboutSection";
 import { WorkSection } from "./components/WorkSection";
 import { ContactSection } from "./components/ContactSection";
 import {
+  resolveActiveSectionFromScroll,
+  type SectionId,
+} from "./utils/motionChoreography";
+import {
   applyColorSchemeDocument,
   getSystemTheme,
   readStoredScheme,
@@ -22,8 +26,11 @@ export default function App() {
   const [storedScheme, setStoredScheme] = useState<StoredScheme>(() => readStoredScheme());
   const [systemTheme, setSystemTheme] = useState<ResolvedTheme>(() => getSystemTheme());
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<SectionId>("hero");
+  const [headerCompact, setHeaderCompact] = useState(false);
 
   const resolvedTheme = resolveEffectiveTheme(storedScheme, systemTheme);
+  const overDarkStage = resolvedTheme === "dark" || activeSection === "kontak";
 
   useEffect(() => {
     applyColorSchemeDocument(storedScheme, systemTheme);
@@ -31,10 +38,49 @@ export default function App() {
 
   useEffect(() => {
     let active = true;
+    const syncScrollNav = () => {
+      const scrollY = window.scrollY;
+      const viewportH = window.innerHeight || 900;
+      setHeaderCompact(scrollY > 48);
+
+      const tentangEl = document.getElementById("tentang");
+      const karyaEl = document.getElementById("karya");
+      const kontakEl = document.getElementById("kontak");
+
+      const aboutPin = ScrollTrigger.getById("about-stage-pin");
+      const workPin = ScrollTrigger.getById("work-reel-pin");
+
+      const tentangDocTop = tentangEl
+        ? tentangEl.getBoundingClientRect().top + scrollY
+        : null;
+      const karyaDocTop = karyaEl
+        ? karyaEl.getBoundingClientRect().top + scrollY
+        : null;
+      const kontakDocTop = kontakEl
+        ? kontakEl.getBoundingClientRect().top + scrollY
+        : null;
+
+      setActiveSection(
+        resolveActiveSectionFromScroll(
+          scrollY,
+          {
+            tentangTop: aboutPin ? aboutPin.start : tentangDocTop,
+            karyaTop: workPin ? workPin.start : karyaDocTop,
+            kontakTop: kontakDocTop,
+          },
+          viewportH
+        )
+      );
+    };
+
     document.fonts?.ready.then(() => {
-      if (active) ScrollTrigger.refresh();
+      if (active) {
+        ScrollTrigger.refresh();
+        syncScrollNav();
+      }
     });
 
+    const rafId = requestAnimationFrame(syncScrollNav);
     const media = window.matchMedia("(prefers-color-scheme: dark)");
     const handleMediaChange = (event: MediaQueryListEvent) => {
       setSystemTheme(event.matches ? "dark" : "light");
@@ -45,10 +91,17 @@ export default function App() {
       }
     };
 
+    window.addEventListener("scroll", syncScrollNav, { passive: true });
+    window.addEventListener("resize", syncScrollNav, { passive: true });
+    ScrollTrigger.addEventListener("refresh", syncScrollNav);
     media.addEventListener("change", handleMediaChange);
     window.addEventListener("storage", handleStorage);
     return () => {
       active = false;
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", syncScrollNav);
+      window.removeEventListener("resize", syncScrollNav);
+      ScrollTrigger.removeEventListener("refresh", syncScrollNav);
       media.removeEventListener("change", handleMediaChange);
       window.removeEventListener("storage", handleStorage);
     };
@@ -83,10 +136,13 @@ export default function App() {
         Lewati ke konten utama
       </a>
 
-      <ScrollProgress />
+      <ScrollProgress overDarkStage={overDarkStage} />
 
       <Header
         resolvedTheme={resolvedTheme}
+        activeSection={activeSection}
+        overDarkStage={overDarkStage}
+        compact={headerCompact}
         onToggleTheme={handleToggleTheme}
         onOpenMobileMenu={() => setMobileMenuOpen(true)}
       />
@@ -96,7 +152,7 @@ export default function App() {
         onClose={() => setMobileMenuOpen(false)}
       />
 
-      <main id="main-content">
+      <main id="main-content" className="relative">
         <HeroSection />
         <AboutSection />
         <WorkSection />

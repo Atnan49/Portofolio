@@ -1,10 +1,10 @@
 import { useRef, useState } from "react";
 import { PORTFOLIO_PROFILE } from "../data/portfolio";
 import {
-  ScrollTrigger,
-  createSplitRiseTrigger,
-  createVerticalRiseTrigger,
+  createScrubbedEnterBlock,
+  createScrubbedSplitReveal,
   gsap,
+  scrollToPortfolioAnchor,
   useGSAP,
 } from "../lib/gsap";
 import {
@@ -35,117 +35,105 @@ export function ContactSection() {
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        createSplitRiseTrigger(".js-contact-title", {
-          start: "top 72%",
-          durationIn: 0.7,
-        });
+        const sectionEl = sectionRef.current;
+        if (!sectionEl) return;
 
-        createSplitRiseTrigger(".js-contact-headline", {
-          start: "top 72%",
-          stagger: 0.08,
-          durationIn: 0.76,
-        });
+        gsap.fromTo(
+          ".js-contact-iris",
+          { clipPath: "inset(14% 8% 14% 8% round 8px)" },
+          {
+            clipPath: "inset(0% 0% 0% 0% round 0px)",
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: sectionEl,
+              start: "top 92%",
+              end: "top 22%",
+              scrub: 0.5,
+            },
+          }
+        );
 
-        createSplitRiseTrigger(".js-contact-copy", {
-          start: "top 74%",
-          stagger: 0.06,
-          durationIn: 0.72,
-        });
-
-        createVerticalRiseTrigger(".js-contact-actions", {
-          y: 52,
-          scale: 1,
-          start: "top 74%",
-        });
-
-        gsap.set(".js-contact-form", { y: 72, scale: 0.95, opacity: 0 });
-        gsap.set(".js-contact-field", { y: 22, opacity: 0 });
-
-        ScrollTrigger.create({
-          trigger: ".js-contact-form",
-          start: "top 72%",
-          end: "max",
-          onEnter: () => {
-            gsap.to(".js-contact-form", {
-              y: 0,
-              scale: 1,
-              opacity: 1,
-              duration: 0.74,
-              ease: "power3.out",
-              overwrite: true,
-            });
-            gsap.to(".js-contact-field", {
-              y: 0,
-              opacity: 1,
-              duration: 0.6,
-              stagger: 0.07,
-              delay: 0.1,
-              ease: "power3.out",
-              overwrite: true,
-            });
-          },
-          onLeaveBack: () => {
-            gsap.to(".js-contact-field", {
-              y: 22,
-              opacity: 0,
-              duration: 0.36,
-              stagger: { each: 0.04, from: "end" },
-              ease: "power2.out",
-              overwrite: true,
-            });
-            gsap.to(".js-contact-form", {
-              y: 72,
-              scale: 0.95,
-              opacity: 0,
-              duration: 0.52,
-              ease: "power2.out",
-              overwrite: true,
-            });
-          },
-        });
-
-        gsap.set(".js-footer-rule", {
-          scaleX: 0,
-          transformOrigin: "left center",
-        });
-        gsap.set(".js-footer-item", { y: 32, opacity: 0 });
-
-        ScrollTrigger.create({
-          trigger: ".js-footer",
+        createScrubbedSplitReveal(".js-contact-title", {
           start: "top 92%",
-          end: "max",
-          onEnter: () => {
-            gsap.to(".js-footer-rule", {
-              scaleX: 1,
-              duration: 0.6,
-              ease: "power3.out",
-              overwrite: true,
-            });
-            gsap.to(".js-footer-item", {
-              y: 0,
-              opacity: 1,
-              duration: 0.6,
-              stagger: 0.08,
-              ease: "power3.out",
-              overwrite: true,
-            });
-          },
-          onLeaveBack: () => {
-            gsap.to(".js-footer-rule", {
-              scaleX: 0,
-              duration: 0.38,
-              ease: "power2.out",
-              overwrite: true,
-            });
-            gsap.to(".js-footer-item", {
-              y: 32,
-              opacity: 0,
-              duration: 0.42,
-              ease: "power2.out",
-              overwrite: true,
-            });
-          },
+          end: "top 62%",
         });
+
+        createScrubbedSplitReveal(".js-contact-headline", {
+          start: "top 90%",
+          end: "top 52%",
+          stagger: 0.06,
+        });
+
+        createScrubbedSplitReveal(".js-contact-copy", {
+          start: "top 88%",
+          end: "top 48%",
+          stagger: 0.04,
+        });
+
+        createScrubbedEnterBlock(".js-contact-actions", {
+          start: "top 90%",
+          end: "top 50%",
+          y: 28,
+          scale: 1,
+        });
+
+        createScrubbedEnterBlock(".js-contact-form", {
+          start: "top 90%",
+          end: "top 44%",
+          y: 44,
+          scale: 0.97,
+          clipFrom: "inset(12% 0% 0% 0% round 4px)",
+          clipTo: "inset(0% 0% 0% 0% round 4px)",
+        });
+
+        gsap.fromTo(
+          ".js-contact-field",
+          { y: 20, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            stagger: 0.06,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: ".js-contact-form",
+              start: "top 86%",
+              end: "top 40%",
+              scrub: 0.5,
+            },
+          }
+        );
+
+        gsap.fromTo(
+          ".js-footer-rule",
+          { scaleX: 0, transformOrigin: "left center" },
+          {
+            scaleX: 1,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: ".js-footer",
+              start: "top 98%",
+              end: "bottom bottom",
+              scrub: 0.4,
+            },
+          }
+        );
+
+        gsap.fromTo(
+          ".js-footer-item",
+          { y: 18, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            stagger: 0.08,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: ".js-footer",
+              start: "top 98%",
+              end: "bottom bottom",
+              scrub: 0.4,
+            },
+          }
+        );
       });
 
       return () => mm.revert();
@@ -209,11 +197,32 @@ export function ContactSection() {
     <section
       id="kontak"
       ref={sectionRef}
-      className="overflow-x-clip bg-[#0A0A0A] text-[#FAFAFA] dark:border-t dark:border-[#262626] dark:bg-[#0A0A0A]"
+      onFocusCapture={() => {
+        if (
+          typeof window === "undefined" ||
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+          !sectionRef.current
+        ) {
+          return;
+        }
+        if (sectionRef.current.getBoundingClientRect().top > window.innerHeight * 0.45) {
+          scrollToPortfolioAnchor("#kontak");
+        }
+      }}
+      className="relative flex min-h-svh flex-col justify-between overflow-x-clip text-[#FAFAFA] lg:-mt-24"
     >
-      <div className="mx-auto flex max-w-[1440px] flex-col gap-14 px-5 pt-16 pb-10 md:px-10 md:pt-20 lg:gap-16 lg:px-20 lg:pt-24 lg:pb-12">
+      <div
+        aria-hidden="true"
+        className="js-contact-iris pointer-events-none absolute inset-0 z-[1] border-t border-[#262626] bg-[#0A0A0A] shadow-[0_-32px_72px_rgba(0,0,0,0.65)]"
+      />
+
+      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between gap-12 px-5 pt-24 pb-10 md:px-10 lg:px-16 lg:pt-28">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="js-contact-info flex flex-col gap-5 lg:col-span-6">
+            <span className="text-[11px] font-bold tracking-[0.16em] uppercase text-[#A3A3A3]">
+              04 // DISKUSI & KOLABORASI
+            </span>
+
             <h2 className="js-contact-title font-serif text-2xl font-bold md:text-[1.75rem]">
               Kontak
             </h2>
@@ -257,7 +266,7 @@ export function ContactSection() {
             noValidate
             aria-labelledby="contact-form-heading"
             onSubmit={handleSubmit}
-            className="js-contact-form flex flex-col gap-5 rounded border border-[#262626] bg-[#141414] p-6 md:p-8 lg:col-span-6"
+            className="js-contact-form flex flex-col gap-5 rounded border border-[#262626] bg-[#141414]/92 p-6 md:p-8 lg:col-span-6"
           >
             <h3 id="contact-form-heading" className="visually-hidden">
               Formulir Kirim Pesan
@@ -377,6 +386,10 @@ export function ContactSection() {
             </p>
             <a
               href="#hero"
+              onClick={(event) => {
+                event.preventDefault();
+                scrollToPortfolioAnchor("#hero");
+              }}
               className="js-footer-item inline-flex min-h-11 items-center font-semibold text-[#FAFAFA] transition-opacity hover:opacity-75"
             >
               Kembali ke Atas

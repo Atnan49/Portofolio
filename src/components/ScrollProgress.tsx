@@ -1,7 +1,11 @@
 import { useRef } from "react";
 import { gsap, useGSAP } from "../lib/gsap";
 
-export function ScrollProgress() {
+interface ScrollProgressProps {
+  overDarkStage?: boolean;
+}
+
+export function ScrollProgress({ overDarkStage = false }: ScrollProgressProps) {
   const barRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
@@ -32,7 +36,9 @@ export function ScrollProgress() {
     <div
       ref={barRef}
       aria-hidden="true"
-      className="fixed inset-x-0 top-0 z-50 h-0.5 origin-left scale-x-0 bg-[#0A0A0A] dark:bg-[#FAFAFA]"
+      className={`fixed inset-x-0 top-0 z-50 h-0.5 origin-left scale-x-0 transition-colors duration-300 ${
+        overDarkStage ? "bg-[#FAFAFA]" : "bg-[#0A0A0A] dark:bg-[#FAFAFA]"
+      }`}
     />
   );
 }
