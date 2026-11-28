@@ -139,3 +139,191 @@ dialog.mobile-drawer[open]:where(:not([data-closing]))::backdrop {
     animation-duration: 0.01s;
   }
 }
+
+/* Architectural spatial entrance & exit choreography for all gallery overlay cards */
+:root {
+  --ease-arch-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-arch-in: cubic-bezier(0.4, 0, 1, 1);
+}
+
+.chamber-stage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: visibility 0s linear 280ms;
+}
+
+.chamber-stage[data-chamber-state="active"] {
+  visibility: visible;
+  transition: visibility 0s linear 0s;
+}
+
+.chamber-stage:not([data-chamber-state="active"]) * {
+  pointer-events: none !important;
+}
+
+.spatial-card {
+  opacity: 0;
+  will-change: transform, opacity, clip-path;
+  transition-property: opacity, transform, clip-path;
+  transition-duration: 210ms, 240ms, 240ms;
+  transition-timing-function: var(--ease-arch-in);
+  transition-delay: 0ms;
+}
+
+/* Directional resting offsets when inactive */
+.chamber-stage[data-chamber-state="before"] .spatial-card[data-motion="rail"],
+.chamber-stage[data-chamber-state="before"] .spatial-card[data-motion="slide-right"] {
+  transform: translate3d(-40px, 0, 0) scale(0.985);
+  clip-path: inset(0 10% 0 0);
+}
+
+.chamber-stage[data-chamber-state="after"] .spatial-card[data-motion="rail"],
+.chamber-stage[data-chamber-state="after"] .spatial-card[data-motion="slide-right"] {
+  transform: translate3d(48px, 0, 0) scale(0.985);
+  clip-path: inset(0 0 0 10%);
+}
+
+.chamber-stage[data-chamber-state="before"] .spatial-card[data-motion="emerge"] {
+  transform: translate3d(0, -14px, 0) scale(0.955);
+  clip-path: inset(0 0 6% 0);
+}
+
+.chamber-stage[data-chamber-state="after"] .spatial-card[data-motion="emerge"] {
+  transform: translate3d(0, 22px, 0) scale(0.95);
+  clip-path: inset(6% 0 0 0);
+}
+
+.chamber-stage[data-chamber-state="before"] .spatial-card[data-motion="slide-up"] {
+  transform: translate3d(-28px, 16px, 0);
+  clip-path: inset(8% 0 0 0);
+}
+
+.chamber-stage[data-chamber-state="after"] .spatial-card[data-motion="slide-up"] {
+  transform: translate3d(28px, 20px, 0);
+  clip-path: inset(8% 0 0 0);
+}
+
+/* Active arrival synced to 3D camera glide */
+.chamber-stage[data-chamber-state="active"] .spatial-card {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  clip-path: inset(0 0 0 0);
+  transition-duration: 420ms, 560ms, 560ms;
+  transition-timing-function: var(--ease-arch-out);
+  transition-delay: calc(130ms + var(--card-delay, 0ms));
+}
+
+/* Sub-view toggle inside Galeri Karya (main plates vs Dossier Drawer) */
+.chamber-stage[data-chamber-state="active"] .spatial-card[data-sub-active="false"] {
+  opacity: 0;
+  pointer-events: none !important;
+  visibility: hidden;
+  transform: translate3d(-28px, 0, 0) scale(0.985);
+  clip-path: inset(0 8% 0 0);
+  transition-property: opacity, transform, clip-path, visibility;
+  transition-duration: 200ms, 230ms, 230ms, 0s;
+  transition-timing-function: var(--ease-arch-in);
+  transition-delay: 0ms, 0ms, 0ms, 230ms;
+}
+
+.chamber-stage[data-chamber-state="active"] .spatial-card[data-sub-active="true"] {
+  visibility: visible;
+}
+
+/* Project Dossier Drawer open/close transition */
+.dossier-drawer {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(48px, 0, 0) scale(0.985);
+  clip-path: inset(0 0 0 10%);
+  will-change: transform, opacity, clip-path;
+  transition:
+    opacity 200ms var(--ease-arch-in) 0ms,
+    transform 240ms var(--ease-arch-in) 0ms,
+    clip-path 240ms var(--ease-arch-in) 0ms,
+    visibility 0s linear 240ms;
+}
+
+.chamber-stage[data-chamber-state="active"] .dossier-drawer[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+  clip-path: inset(0 0 0 0);
+  transition:
+    opacity 380ms var(--ease-arch-out) 90ms,
+    transform 520ms var(--ease-arch-out) 90ms,
+    clip-path 520ms var(--ease-arch-out) 90ms,
+    visibility 0s linear 0s;
+}
+
+/* Staggered inner card elements (scoped inside .chamber-stage so FlatReadingView stays visible) */
+.chamber-stage .stagger-item {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition:
+    opacity 170ms var(--ease-arch-in) 0ms,
+    transform 170ms var(--ease-arch-in) 0ms;
+}
+
+.chamber-stage[data-chamber-state="active"] .spatial-card:not([data-sub-active="false"]) .stagger-item,
+.chamber-stage[data-chamber-state="active"] .dossier-drawer[data-open="true"] .stagger-item {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 420ms var(--ease-arch-out) calc(190ms + var(--stagger, 0) * 55ms),
+    transform 500ms var(--ease-arch-out) calc(190ms + var(--stagger, 0) * 55ms);
+}
+
+/* Initial first-paint emergence on Atrium load */
+@media (prefers-reduced-motion: no-preference) {
+  .chamber-stage[data-chamber-state="active"] .spatial-card {
+    @starting-style {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0) scale(0.975);
+      clip-path: inset(6% 0 0 0);
+    }
+  }
+
+  .chamber-stage[data-chamber-state="active"] .stagger-item {
+    @starting-style {
+      opacity: 0;
+      transform: translate3d(0, 12px, 0);
+    }
+  }
+}
+
+/* Crisp swap reveal when stepping between projects (01 -> 04) */
+@keyframes projectSwapIn {
+  from {
+    opacity: 0;
+    transform: translate3d(16px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.project-swap {
+  animation: projectSwapIn 320ms var(--ease-arch-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spatial-card,
+  .dossier-drawer,
+  .stagger-item {
+    transform: none !important;
+    clip-path: none !important;
+    transition-property: opacity, visibility !important;
+    transition-duration: 90ms, 0s !important;
+    transition-delay: 0ms !important;
+  }
+
+  .project-swap {
+    animation-duration: 0.01s !important;
+  }
+}

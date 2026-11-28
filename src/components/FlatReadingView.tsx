@@ -139,8 +139,9 @@ export function FlatReadingView({ theme, webglError, onReturn3D }: FlatReadingVi
               </div>
 
               <article
+                key={activeProject.id}
                 role="tabpanel"
-                className={`rounded-[2px] border p-5 sm:p-6 lg:col-span-7 ${surfaceCls}`}
+                className={`project-swap rounded-[2px] border p-5 sm:p-6 lg:col-span-7 ${surfaceCls}`}
               >
                 <div className="overflow-hidden rounded-[2px] border border-current/20">
                   <img

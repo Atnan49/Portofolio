@@ -305,7 +305,7 @@ export default function App() {
             nearestProjectIndex={nearestProjectIndex}
             focusedProjectIndex={focusedProjectIndex}
             activeStackIndex={activeStackIndex}
-            hudPolarity={hudPolarity}
+            siteTheme={siteTheme}
             sceneLoading={sceneLoading}
             onEnterGallery={() => handleSelectChamber("karya")}
             onJumpContact={() => handleSelectChamber("kontak")}

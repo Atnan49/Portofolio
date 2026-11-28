@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useState, type CSSProperties, type FormEvent } from "react";
 import { PORTFOLIO_PROFILE } from "../data/portfolio";
 import {
   buildMailtoHref,
@@ -85,7 +85,10 @@ export function ContactDesk({
 
   return (
     <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
-      <div className="flex flex-col justify-between gap-6 lg:col-span-5">
+      <div
+        style={{ "--stagger": 0 } as CSSProperties}
+        className="stagger-item flex flex-col justify-between gap-6 lg:col-span-5"
+      >
         <div>
           <p className={`text-[13px] font-semibold ${mutedCls}`}>
             04 / Pavilion Kontak
@@ -160,7 +163,8 @@ export function ContactDesk({
       <form
         onSubmit={handleSubmit}
         noValidate
-        className={`rounded-[2px] border p-5 sm:p-6 lg:col-span-7 ${surfaceCls}`}
+        style={{ "--stagger": 1 } as CSSProperties}
+        className={`stagger-item rounded-[2px] border p-5 sm:p-6 lg:col-span-7 ${surfaceCls}`}
       >
         <div className="space-y-4">
           <div>
