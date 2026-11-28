@@ -22,7 +22,7 @@ export const CHAMBERS: readonly ChamberMeta[] = [
     code: "01",
     label: "Inti Atrium",
     shortLabel: "Inti",
-    axisHint: "DALAM -> LUAR",
+    axisHint: "Dalam ke Luar",
     progress: 0.0,
   },
   {
@@ -30,7 +30,7 @@ export const CHAMBERS: readonly ChamberMeta[] = [
     code: "02",
     label: "Galeri Karya",
     shortLabel: "Karya",
-    axisHint: "KIRI -> KANAN",
+    axisHint: "Kiri ke Kanan",
     progress: 0.25,
   },
   {
@@ -38,7 +38,7 @@ export const CHAMBERS: readonly ChamberMeta[] = [
     code: "03",
     label: "Studio & Stack",
     shortLabel: "Studio",
-    axisHint: "LAPISAN DALAM -> LUAR",
+    axisHint: "Lapisan Dalam ke Luar",
     progress: 0.84,
   },
   {
@@ -46,7 +46,7 @@ export const CHAMBERS: readonly ChamberMeta[] = [
     code: "04",
     label: "Pavilion Kontak",
     shortLabel: "Kontak",
-    axisHint: "KELUAR KE RUANG TERBUKA",
+    axisHint: "Ruang Terbuka",
     progress: 1.0,
   },
 ] as const;

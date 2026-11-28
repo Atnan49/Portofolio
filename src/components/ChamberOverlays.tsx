@@ -42,11 +42,11 @@ export function ChamberOverlays({
   const isLight = hudPolarity === "light";
 
   const plateCls = isLight
-    ? "bg-[#F4F4F0]/95 text-[#080808] border-[#6B6B66]"
-    : "bg-[#0A0A0A]/94 text-[#F5F5F2] border-[#2A2A2A]";
+    ? "bg-[#F4F4F0]/98 text-[#080808] border-[#6B6B66]"
+    : "bg-[#0D0D0D]/98 text-[#F5F5F2] border-[#2A2A2A]";
   const drawerCls = isLight
-    ? "bg-[#FFFFFF]/97 text-[#080808] border-[#6B6B66]"
-    : "bg-[#141414]/97 text-[#F5F5F2] border-[#767676]";
+    ? "bg-[#FFFFFF]/98 text-[#080808] border-[#6B6B66]"
+    : "bg-[#141414]/98 text-[#F5F5F2] border-[#767676]";
   const mutedCls = isLight ? "text-[#575752]" : "text-[#A6A6A2]";
   const bodyCls = isLight ? "text-[#3A3A36]" : "text-[#C8C8C4]";
   const solidBtnCls = isLight
@@ -68,7 +68,7 @@ export function ChamberOverlays({
         <div
           role="status"
           aria-live="polite"
-          className={`pointer-events-auto mx-auto mt-3 rounded-[2px] border px-4 py-2 text-xs font-semibold ${drawerCls}`}
+          className={`pointer-events-auto mx-auto mt-3 rounded-[2px] border px-4 py-2 text-sm font-semibold ${drawerCls}`}
         >
           Memuat panggung galeri 3D monokrom...
         </div>
@@ -81,23 +81,25 @@ export function ChamberOverlays({
         >
           <div className="max-w-3xl">
             <h1
-              className={`font-display text-[clamp(2.1rem,5.8vw,4.9rem)] leading-[0.95] font-extrabold tracking-[-0.04em] ${
+              className={`font-display text-[clamp(2.25rem,5.4vw,4.6rem)] leading-[1.05] font-extrabold tracking-[-0.03em] ${
                 isLight ? "text-[#080808]" : "text-[#F5F5F2]"
               }`}
             >
-              ATNAN SEPTIAN
+              Atnan Septian
               <br />
-              WIJANARKO
+              Wijanarko
             </h1>
           </div>
 
           <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-            <div className={`pointer-events-auto max-w-lg rounded-[2px] border p-4 sm:p-6 ${plateCls}`}>
-              <p className="text-sm font-bold sm:text-base">{PORTFOLIO_PROFILE.role}</p>
-              <p className={`mt-2 text-xs leading-relaxed sm:text-sm ${bodyCls}`}>
+            <div className={`pointer-events-auto max-w-xl rounded-[2px] border p-5 sm:p-6 ${plateCls}`}>
+              <p className="font-display text-base font-bold tracking-[-0.01em] sm:text-lg">
+                {PORTFOLIO_PROFILE.role}
+              </p>
+              <p className={`mt-2.5 text-[15px] leading-[1.6] sm:text-base ${bodyCls}`}>
                 {PORTFOLIO_PROFILE.heroIntro}
               </p>
-              <div className="mt-4 flex flex-wrap gap-2.5">
+              <div className="mt-5 flex flex-wrap gap-3">
                 <button
                   type="button"
                   onClick={onEnterGallery}
@@ -116,9 +118,9 @@ export function ChamberOverlays({
             </div>
 
             <p
-              className={`hidden rounded-[2px] border px-3.5 py-2 text-xs font-semibold lg:block ${plateCls}`}
+              className={`hidden rounded-[2px] border px-4 py-2.5 text-[13px] leading-relaxed font-medium lg:block ${plateCls}`}
             >
-              Seret pahatan 3D di tengah untuk memutar. Scroll atau geser untuk keluar dari inti.
+              Seret objek 3D di tengah untuk memutar. Scroll atau geser untuk keluar dari inti.
             </p>
           </div>
         </section>
@@ -131,32 +133,31 @@ export function ChamberOverlays({
         >
           {SELECTED_PROJECTS.length === 0 ? (
             <div className={`pointer-events-auto max-w-md rounded-[2px] border p-5 ${drawerCls}`}>
-              <p className="text-sm font-bold">Belum ada karya yang ditampilkan.</p>
+              <p className="text-base font-bold">Belum ada karya yang ditampilkan.</p>
             </div>
           ) : focusedProjectIndex === null ? (
             <>
-              <div className={`pointer-events-auto max-w-md rounded-[2px] border px-4 py-3 ${plateCls}`}>
-                <h2 className="font-display text-lg font-extrabold tracking-tight sm:text-2xl">
-                  GALERI KARYA PILIHAN
+              <div className={`pointer-events-auto max-w-lg rounded-[2px] border px-5 py-4 ${plateCls}`}>
+                <h2 className="font-display text-xl font-bold tracking-[-0.02em] sm:text-2xl">
+                  Galeri Karya Pilihan
                 </h2>
-                <p className={`mt-1 text-xs sm:text-sm ${bodyCls}`}>
-                  Geser kiri ke kanan atau klik salah satu monolith 3D untuk memperbesar detail proyek.
+                <p className={`mt-1.5 text-sm leading-relaxed sm:text-[15px] ${bodyCls}`}>
+                  Geser kiri ke kanan atau klik salah satu monolith 3D untuk membuka detail proyek.
                 </p>
               </div>
 
               <div
-                className={`pointer-events-auto flex flex-col gap-3 rounded-[2px] border p-3.5 sm:p-4 lg:flex-row lg:items-center lg:justify-between ${drawerCls}`}
+                className={`pointer-events-auto flex flex-col gap-3.5 rounded-[2px] border p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between ${drawerCls}`}
               >
                 <div className="min-w-0">
-                  <p className={`text-xs font-bold tabular-nums ${mutedCls}`}>
-                    {String(nearestProjectIndex + 1).padStart(2, "0")} / 0{SELECTED_PROJECTS.length}{" "}
-                    | {activeProject.year}
-                    {activeProject.role ? ` | ${activeProject.role}` : ""}
+                  <p className={`text-[13px] font-semibold tabular-nums ${mutedCls}`}>
+                    0{nearestProjectIndex + 1} / 0{SELECTED_PROJECTS.length} · {activeProject.year}
+                    {activeProject.role ? ` · ${activeProject.role}` : ""}
                   </p>
-                  <p className="font-display mt-0.5 text-base leading-snug font-extrabold sm:text-lg">
+                  <p className="font-display mt-1 text-lg leading-snug font-bold tracking-[-0.015em] sm:text-xl">
                     {activeProject.title}
                   </p>
-                  <p className={`text-xs leading-snug ${bodyCls}`}>{activeProject.stack}</p>
+                  <p className={`mt-1 text-sm leading-snug ${bodyCls}`}>{activeProject.stack}</p>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
@@ -168,7 +169,7 @@ export function ChamberOverlays({
                         type="button"
                         onClick={() => onSelectProject(idx)}
                         aria-label={`Pilih karya 0${idx + 1}: ${item.title}`}
-                        className={`min-h-[44px] min-w-[44px] rounded-[2px] px-3 text-xs font-bold tabular-nums transition-colors ${
+                        className={`min-h-[44px] min-w-[44px] rounded-[2px] px-3 text-sm font-bold tabular-nums transition-colors ${
                           selected ? solidBtnCls : outlineBtnCls
                         }`}
                       >
@@ -179,7 +180,7 @@ export function ChamberOverlays({
                   <button
                     type="button"
                     onClick={() => onFocusProject(nearestProjectIndex)}
-                    className={`min-h-[44px] rounded-[2px] px-4 text-xs font-bold transition-colors ${solidBtnCls}`}
+                    className={`min-h-[44px] rounded-[2px] px-4.5 text-sm font-bold transition-colors ${solidBtnCls}`}
                   >
                     Buka Detail 3D
                   </button>
@@ -190,28 +191,28 @@ export function ChamberOverlays({
             <aside
               aria-label={`Detail proyek ${activeProject.title}`}
               data-scrollable="true"
-              className={`pointer-events-auto mt-auto ml-auto flex max-h-[72vh] w-full flex-col justify-between overflow-y-auto rounded-[2px] border p-5 sm:p-6 md:my-auto md:max-h-full md:w-[440px] ${drawerCls}`}
+              className={`pointer-events-auto mt-auto ml-auto flex max-h-[74vh] w-full flex-col justify-between overflow-y-auto rounded-[2px] border p-5 sm:p-6 md:my-auto md:max-h-full md:w-[460px] ${drawerCls}`}
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <button
                     type="button"
                     onClick={() => onFocusProject(null)}
-                    className={`min-h-[44px] rounded-[2px] px-3.5 text-xs font-bold transition-colors ${outlineBtnCls}`}
+                    className={`min-h-[44px] rounded-[2px] px-4 text-sm font-semibold transition-colors ${outlineBtnCls}`}
                   >
                     Kembali ke Galeri
                   </button>
-                  <span className={`text-xs font-bold tabular-nums ${mutedCls}`}>
+                  <span className={`text-[13px] font-semibold tabular-nums ${mutedCls}`}>
                     0{focusedProjectIndex + 1} / 0{SELECTED_PROJECTS.length}
                   </span>
                 </div>
 
                 <div className="mt-5">
-                  <p className={`text-xs font-bold tracking-wider uppercase ${mutedCls}`}>
+                  <p className={`text-[13px] font-semibold ${mutedCls}`}>
                     Tahun {activeProject.year}
-                    {activeProject.role ? ` | ${activeProject.role}` : ""}
+                    {activeProject.role ? ` · ${activeProject.role}` : ""}
                   </p>
-                  <h2 className="font-display mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl">
+                  <h2 className="font-display mt-1.5 text-2xl leading-snug font-bold tracking-[-0.02em] sm:text-[28px]">
                     {activeProject.title}
                   </h2>
 
@@ -225,18 +226,20 @@ export function ChamberOverlays({
                     />
                   </div>
 
-                  <p className={`mt-4 text-xs font-bold tracking-wider uppercase ${mutedCls}`}>
+                  <p className={`mt-5 text-xs font-bold tracking-[0.08em] uppercase ${mutedCls}`}>
                     Teknologi
                   </p>
-                  <p className="mt-1 text-sm font-semibold">{activeProject.stack}</p>
+                  <p className="mt-1 text-[15px] leading-relaxed font-semibold">
+                    {activeProject.stack}
+                  </p>
 
-                  <p className={`mt-4 text-sm leading-relaxed ${bodyCls}`}>
+                  <p className={`mt-4 text-[15px] leading-[1.68] ${bodyCls}`}>
                     {activeProject.summary}
                   </p>
                 </div>
               </div>
 
-              <div className="mt-6 space-y-3 border-t border-current/15 pt-4">
+              <div className="mt-6 space-y-3 border-t border-current/15 pt-5">
                 <a
                   href={activeProject.liveUrl}
                   target="_blank"
@@ -256,18 +259,18 @@ export function ChamberOverlays({
                   </a>
                 )}
 
-                <div className="grid grid-cols-2 gap-2 pt-1">
+                <div className="grid grid-cols-2 gap-2.5 pt-1">
                   <button
                     type="button"
                     onClick={() => onStepProject(-1)}
-                    className={`min-h-[44px] rounded-[2px] px-3 text-xs font-bold transition-colors ${outlineBtnCls}`}
+                    className={`min-h-[44px] rounded-[2px] px-3 text-sm font-semibold transition-colors ${outlineBtnCls}`}
                   >
                     Karya Sebelumnya
                   </button>
                   <button
                     type="button"
                     onClick={() => onStepProject(1)}
-                    className={`min-h-[44px] rounded-[2px] px-3 text-xs font-bold transition-colors ${outlineBtnCls}`}
+                    className={`min-h-[44px] rounded-[2px] px-3 text-sm font-semibold transition-colors ${outlineBtnCls}`}
                   >
                     Karya Berikutnya
                   </button>
@@ -285,7 +288,7 @@ export function ChamberOverlays({
         >
           <div
             data-scrollable="true"
-            className={`pointer-events-auto max-h-full w-full overflow-y-auto rounded-[2px] border p-5 sm:p-6 lg:w-[540px] ${drawerCls}`}
+            className={`pointer-events-auto max-h-full w-full overflow-y-auto rounded-[2px] border p-5 sm:p-7 lg:w-[560px] ${drawerCls}`}
           >
             <div className="flex items-start gap-4 lg:block">
               <img
@@ -296,32 +299,32 @@ export function ChamberOverlays({
                 className="h-20 w-16 shrink-0 rounded-[2px] border border-current/25 object-cover lg:hidden"
               />
               <div>
-                <p className={`text-xs font-bold tracking-[0.14em] uppercase ${mutedCls}`}>
-                  03 / STUDIO & STACK
-                </p>
-                <h2 className="font-display mt-1 text-xl font-extrabold tracking-tight sm:text-2xl">
+                <p className={`text-[13px] font-semibold ${mutedCls}`}>03 / Studio &amp; Stack</p>
+                <h2 className="font-display mt-1.5 text-xl leading-[1.35] font-bold tracking-[-0.02em] sm:text-2xl">
                   {PORTFOLIO_PROFILE.aboutLead}
                 </h2>
               </div>
             </div>
 
-            <p className={`mt-3 text-sm leading-relaxed ${bodyCls}`}>
+            <p className={`mt-3.5 text-[15px] leading-[1.68] ${bodyCls}`}>
               {PORTFOLIO_PROFILE.aboutBody}
             </p>
 
-            <dl className="mt-4 grid grid-cols-3 gap-2 border-y border-current/15 py-3 text-xs">
+            <dl className="mt-5 grid grid-cols-1 gap-3 border-y border-current/15 py-4 text-sm sm:grid-cols-3">
               {PROFILE_META.map((meta) => (
                 <div key={meta.label}>
-                  <dt className={`font-bold uppercase ${mutedCls}`}>{meta.label}</dt>
-                  <dd className="mt-0.5 font-semibold">{meta.value}</dd>
+                  <dt className={`text-xs font-bold tracking-[0.06em] uppercase ${mutedCls}`}>
+                    {meta.label}
+                  </dt>
+                  <dd className="mt-1 font-semibold">{meta.value}</dd>
                 </div>
               ))}
             </dl>
 
-            <p className={`mt-4 text-xs font-bold tracking-wider uppercase ${mutedCls}`}>
-              Pilih Lapisan Stack 3D (Mengembang Dalam -&gt; Luar)
+            <p className={`mt-5 text-[13px] font-semibold ${mutedCls}`}>
+              Lapisan Stack 3D (pilih untuk menyorot keluar)
             </p>
-            <div className="mt-2.5 flex flex-col gap-2">
+            <div className="mt-3 flex flex-col gap-2.5">
               {STACK_CATEGORIES.map((cat, idx) => {
                 const isSelected = idx === activeStackIndex;
                 return (
@@ -331,14 +334,16 @@ export function ChamberOverlays({
                     aria-pressed={isSelected}
                     onClick={() => onSelectStack(idx)}
                     onMouseEnter={() => onSelectStack(idx)}
-                    className={`min-h-[48px] rounded-[2px] px-4 py-3 text-left transition-colors ${
+                    className={`min-h-[54px] rounded-[2px] px-4 py-3.5 text-left transition-colors ${
                       isSelected ? solidBtnCls : outlineBtnCls
                     }`}
                   >
-                    <span className="block text-xs font-extrabold tracking-wide uppercase tabular-nums">
-                      0{idx + 1} {cat.title}
+                    <span className="font-display block text-sm font-bold tabular-nums">
+                      0{idx + 1} · {cat.title}
                     </span>
-                    <span className="mt-1 block text-xs opacity-90">{cat.items}</span>
+                    <span className="mt-1 block text-sm leading-relaxed opacity-90">
+                      {cat.items}
+                    </span>
                   </button>
                 );
               })}

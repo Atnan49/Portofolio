@@ -61,8 +61,8 @@ export function GalleryHud({
   }, [mobileMenuOpen]);
 
   const barCls = isLightHud
-    ? "bg-[#F4F4F0]/95 text-[#080808] border-[#D4D4CE]"
-    : "bg-[#080808]/95 text-[#F5F5F2] border-[#2A2A2A]";
+    ? "bg-[#F4F4F0]/98 text-[#080808] border-[#D4D4CE]"
+    : "bg-[#080808]/98 text-[#F5F5F2] border-[#2A2A2A]";
   const mutedCls = isLightHud ? "text-[#575752]" : "text-[#A6A6A2]";
   const btnOutlineCls = isLightHud
     ? "bg-[#FFFFFF] text-[#080808] border border-[#6B6B66] hover:bg-[#EAEAE4] active:bg-[#DCDCD4]"
@@ -81,19 +81,14 @@ export function GalleryHud({
       <header
         className={`fixed top-0 right-0 left-0 z-30 flex h-14 items-center justify-between border-b px-4 transition-colors duration-300 sm:px-8 ${barCls}`}
       >
-        <div className="flex min-w-0 items-center gap-4">
+        <div className="flex min-w-0 items-center">
           <button
             type="button"
             onClick={() => onSelectChamber("atrium")}
-            className="font-display shrink-0 text-sm font-extrabold tracking-tight"
+            className="font-display shrink-0 text-[15px] font-bold tracking-[-0.015em]"
           >
-            ATNAN SEPTIAN
+            Atnan Septian
           </button>
-          <span className={`hidden truncate text-xs font-semibold tabular-nums sm:inline ${mutedCls}`}>
-            {flatMode
-              ? "MODE BACA 2D  |  MONOKROM"
-              : `${activeMeta.code} / 04  ${activeMeta.label.toUpperCase()}  |  ${activeMeta.axisHint}`}
-          </span>
         </div>
 
         <nav aria-label="Kontrol panggung dan tema" className="hidden items-center gap-2 md:flex">
@@ -101,7 +96,7 @@ export function GalleryHud({
             <button
               type="button"
               onClick={onResetOrbit}
-              className={`min-h-[36px] rounded-[2px] px-3 text-xs font-semibold transition-colors ${btnOutlineCls}`}
+              className={`min-h-[38px] rounded-[2px] px-3.5 text-[13px] font-semibold transition-colors ${btnOutlineCls}`}
             >
               Reset Sudut
             </button>
@@ -111,7 +106,7 @@ export function GalleryHud({
               type="button"
               aria-pressed={paused}
               onClick={onTogglePaused}
-              className={`min-h-[36px] rounded-[2px] px-3 text-xs font-semibold transition-colors ${btnOutlineCls}`}
+              className={`min-h-[38px] rounded-[2px] px-3.5 text-[13px] font-semibold transition-colors ${btnOutlineCls}`}
             >
               {paused ? "Lanjut 3D" : "Jeda 3D"}
             </button>
@@ -121,30 +116,27 @@ export function GalleryHud({
             aria-pressed={flatMode}
             disabled={webglUnavailable && flatMode}
             onClick={onToggleFlatMode}
-            className={`min-h-[36px] rounded-[2px] px-3 text-xs font-semibold transition-colors ${btnOutlineCls}`}
+            className={`min-h-[38px] rounded-[2px] px-3.5 text-[13px] font-semibold transition-colors ${btnOutlineCls}`}
           >
             {flatMode ? (webglUnavailable ? "Mode Baca 2D" : "Buka Mode 3D") : "Mode Baca"}
           </button>
           <button
             type="button"
             onClick={onToggleTheme}
-            className={`min-h-[36px] rounded-[2px] px-3.5 text-xs font-bold transition-colors ${btnSolidCls}`}
+            className={`min-h-[38px] rounded-[2px] px-4 text-[13px] font-bold transition-colors ${btnSolidCls}`}
           >
             {siteTheme === "dark" ? "Tema: Gelap" : "Tema: Terang"}
           </button>
         </nav>
 
-        <div className="flex items-center gap-2.5 md:hidden">
-          <span className={`text-xs font-bold tabular-nums ${mutedCls}`}>
-            {flatMode ? "2D" : `${activeMeta.code} / 04`}
-          </span>
+        <div className="flex items-center md:hidden">
           <button
             ref={triggerRef}
             type="button"
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-gallery-drawer"
             onClick={onOpenMobileMenu}
-            className={`min-h-[44px] min-w-[68px] rounded-[2px] px-3.5 text-xs font-bold ${btnOutlineCls}`}
+            className={`min-h-[44px] min-w-[68px] rounded-[2px] px-3.5 text-sm font-bold ${btnOutlineCls}`}
           >
             Menu
           </button>
@@ -178,38 +170,39 @@ export function GalleryHud({
                     type="button"
                     aria-current={isActive ? "step" : undefined}
                     onClick={() => onSelectChamber(chamber.id)}
-                    className={`min-h-[44px] rounded-[2px] px-3.5 text-xs font-bold tracking-wide uppercase tabular-nums transition-colors ${
+                    className={`min-h-[44px] rounded-[2px] px-4 text-sm font-semibold tabular-nums transition-colors ${
                       isActive ? btnSolidCls : btnOutlineCls
                     }`}
                   >
-                    {chamber.code} {chamber.shortLabel}
+                    <span className="mr-1.5 opacity-75">{chamber.code}</span>
+                    {chamber.shortLabel}
                   </button>
                 );
               })}
             </div>
 
             <div className="flex items-center gap-3">
-              <span className={`hidden text-xs lg:inline ${mutedCls}`}>
+              <span className={`hidden text-[13px] lg:inline ${mutedCls}`}>
                 Scroll atau geser kiri ke kanan
               </span>
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-2">
                 <button
                   type="button"
                   aria-label="Ruang sebelumnya"
                   disabled={activeIdx === 0}
                   onClick={() => onStepChamber(-1)}
-                  className={`min-h-[44px] min-w-[44px] rounded-[2px] px-3 text-sm font-bold disabled:opacity-40 ${btnOutlineCls}`}
+                  className={`min-h-[44px] min-w-[44px] rounded-[2px] px-3 text-base font-bold disabled:opacity-40 ${btnOutlineCls}`}
                 >
-                  &lt;-
+                  ‹
                 </button>
                 <button
                   type="button"
                   aria-label="Ruang berikutnya"
                   disabled={activeIdx === CHAMBERS.length - 1}
                   onClick={() => onStepChamber(1)}
-                  className={`min-h-[44px] min-w-[44px] rounded-[2px] px-3 text-sm font-bold disabled:opacity-40 ${btnSolidCls}`}
+                  className={`min-h-[44px] min-w-[44px] rounded-[2px] px-3 text-base font-bold disabled:opacity-40 ${btnSolidCls}`}
                 >
-                  -&gt;
+                  ›
                 </button>
               </div>
             </div>
@@ -220,18 +213,18 @@ export function GalleryHud({
               type="button"
               disabled={activeIdx === 0}
               onClick={() => onStepChamber(-1)}
-              className={`min-h-[44px] rounded-[2px] px-3.5 text-xs font-bold disabled:opacity-40 ${btnOutlineCls}`}
+              className={`min-h-[44px] rounded-[2px] px-3.5 text-sm font-semibold disabled:opacity-40 ${btnOutlineCls}`}
             >
               Sebelumnya
             </button>
-            <span className="text-xs font-bold tracking-wide uppercase tabular-nums">
+            <span className="text-sm font-bold tabular-nums">
               {activeMeta.code} {activeMeta.shortLabel}
             </span>
             <button
               type="button"
               disabled={activeIdx === CHAMBERS.length - 1}
               onClick={() => onStepChamber(1)}
-              className={`min-h-[44px] rounded-[2px] px-3.5 text-xs font-bold disabled:opacity-40 ${btnSolidCls}`}
+              className={`min-h-[44px] rounded-[2px] px-3.5 text-sm font-bold disabled:opacity-40 ${btnSolidCls}`}
             >
               Berikutnya
             </button>
@@ -254,13 +247,13 @@ export function GalleryHud({
       >
         <div>
           <div className="flex items-center justify-between border-b border-current/20 pb-4">
-            <span className="font-display text-sm font-extrabold tracking-tight">
-              NAVIGASI GALERI
+            <span className="font-display text-base font-bold tracking-[-0.015em]">
+              Navigasi Galeri
             </span>
             <button
               type="button"
               onClick={onCloseMobileMenu}
-              className={`min-h-[44px] rounded-[2px] px-3.5 text-xs font-bold ${
+              className={`min-h-[44px] rounded-[2px] px-3.5 text-sm font-semibold ${
                 siteTheme === "dark"
                   ? "border border-[#767676] bg-[#080808] text-[#F5F5F2]"
                   : "border border-[#6B6B66] bg-[#F4F4F0] text-[#080808]"
@@ -281,7 +274,7 @@ export function GalleryHud({
                     onSelectChamber(chamber.id);
                     onCloseMobileMenu();
                   }}
-                  className={`flex min-h-[48px] items-center justify-between rounded-[2px] px-4 text-left text-sm font-bold ${
+                  className={`flex min-h-[48px] items-center rounded-[2px] px-4 py-2.5 text-left text-[15px] font-bold ${
                     isActive
                       ? siteTheme === "dark"
                         ? "bg-[#F5F5F2] text-[#080808]"
@@ -292,9 +285,8 @@ export function GalleryHud({
                   }`}
                 >
                   <span>
-                    {chamber.code} {chamber.label}
+                    {chamber.code} · {chamber.label}
                   </span>
-                  <span className="text-[11px] font-semibold opacity-80">{chamber.axisHint}</span>
                 </button>
               );
             })}

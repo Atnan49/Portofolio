@@ -87,13 +87,13 @@ export function ContactDesk({
     <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
       <div className="flex flex-col justify-between gap-6 lg:col-span-5">
         <div>
-          <p className={`text-xs font-bold tracking-[0.14em] uppercase ${mutedCls}`}>
-            04 / PAVILION KONTAK
+          <p className={`text-[13px] font-semibold ${mutedCls}`}>
+            04 / Pavilion Kontak
           </p>
-          <h2 className="font-display mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
-            MULAI DISKUSI PROYEK
+          <h2 className="font-display mt-2 text-3xl leading-[1.15] font-extrabold tracking-[-0.025em] sm:text-4xl">
+            Mulai Diskusi Proyek
           </h2>
-          <p className={`mt-3 max-w-md text-sm leading-relaxed sm:text-base ${bodyCls}`}>
+          <p className={`mt-3 max-w-md text-[15px] leading-[1.65] sm:text-base ${bodyCls}`}>
             Terbuka untuk kolaborasi pengembangan aplikasi, situs web modern, dan sistem IoT.
           </p>
 

@@ -50,14 +50,14 @@ export function FlatReadingView({ theme, webglError, onReturn3D }: FlatReadingVi
         <section aria-label="Ringkasan Profil" className={`border-b pb-10 ${ruleCls}`}>
           <div className="grid items-start gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <p className={`text-xs font-bold tracking-[0.14em] uppercase ${mutedCls}`}>
-                01 / INTI ATRIUM
+              <p className={`text-[13px] font-semibold ${mutedCls}`}>
+                01 / Inti Atrium
               </p>
-              <h1 className="font-display mt-2 text-[clamp(2.2rem,5.2vw,4.5rem)] leading-[0.98] font-extrabold tracking-[-0.04em]">
+              <h1 className="font-display mt-2 text-[clamp(2.25rem,5vw,4.25rem)] leading-[1.06] font-extrabold tracking-[-0.03em]">
                 {PORTFOLIO_PROFILE.fullName}
               </h1>
               <p className="mt-4 text-base font-bold sm:text-lg">{PORTFOLIO_PROFILE.role}</p>
-              <p className={`mt-2 max-w-xl text-sm leading-relaxed sm:text-base ${bodyCls}`}>
+              <p className={`mt-2.5 max-w-xl text-[15px] leading-[1.68] sm:text-base ${bodyCls}`}>
                 {PORTFOLIO_PROFILE.heroIntro}
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
@@ -101,10 +101,10 @@ export function FlatReadingView({ theme, webglError, onReturn3D }: FlatReadingVi
         </section>
 
         <section id="flat-karya" aria-label="Karya Pilihan" className={`border-b py-12 ${ruleCls}`}>
-          <p className={`text-xs font-bold tracking-[0.14em] uppercase ${mutedCls}`}>
-            02 / GALERI KARYA PILIHAN
+          <p className={`text-[13px] font-semibold ${mutedCls}`}>
+            02 / Galeri Karya Pilihan
           </p>
-          <h2 className="font-display mt-2 text-3xl font-extrabold tracking-tight">
+          <h2 className="font-display mt-1.5 text-2xl font-bold tracking-[-0.02em] sm:text-3xl">
             Karya yang Dibangun
           </h2>
 
@@ -151,13 +151,13 @@ export function FlatReadingView({ theme, webglError, onReturn3D }: FlatReadingVi
                     className="aspect-[16/10] w-full object-cover"
                   />
                 </div>
-                <p className={`mt-4 text-xs font-bold uppercase ${mutedCls}`}>
+                <p className={`mt-4 text-[13px] font-semibold ${mutedCls}`}>
                   {activeProject.stack}
                 </p>
-                <h3 className="font-display mt-1 text-2xl font-extrabold">
+                <h3 className="font-display mt-1.5 text-2xl leading-snug font-bold tracking-[-0.02em]">
                   {activeProject.title}
                 </h3>
-                <p className={`mt-2 text-sm leading-relaxed ${bodyCls}`}>
+                <p className={`mt-2.5 text-[15px] leading-[1.68] ${bodyCls}`}>
                   {activeProject.summary}
                 </p>
                 <div className="mt-5 flex flex-wrap gap-3">
@@ -186,15 +186,15 @@ export function FlatReadingView({ theme, webglError, onReturn3D }: FlatReadingVi
         </section>
 
         <section id="flat-studio" aria-label="Tentang dan Tech Stack" className={`border-b py-12 ${ruleCls}`}>
-          <p className={`text-xs font-bold tracking-[0.14em] uppercase ${mutedCls}`}>
-            03 / STUDIO & STACK
+          <p className={`text-[13px] font-semibold ${mutedCls}`}>
+            03 / Studio &amp; Stack
           </p>
           <div className="mt-3 grid gap-8 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <h2 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
+              <h2 className="font-display text-2xl leading-[1.3] font-bold tracking-[-0.02em] sm:text-3xl">
                 {PORTFOLIO_PROFILE.aboutLead}
               </h2>
-              <p className={`mt-3 text-sm leading-relaxed sm:text-base ${bodyCls}`}>
+              <p className={`mt-3.5 text-[15px] leading-[1.68] sm:text-base ${bodyCls}`}>
                 {PORTFOLIO_PROFILE.aboutBody}
               </p>
               <dl className={`mt-6 divide-y border-y ${ruleCls}`}>
