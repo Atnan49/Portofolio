@@ -1,41 +1,37 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="dark light" />
     <script>
       (function () {
         try {
           var stored = localStorage.getItem("color-scheme");
+          var effective = stored === "light" || stored === "dark" ? stored : "dark";
           var meta = document.querySelector('meta[name="color-scheme"]');
-          if (stored === "light" || stored === "dark") {
-            if (meta) meta.setAttribute("content", stored);
-            document.documentElement.classList.toggle("dark", stored === "dark");
-          } else {
-            var prefersDark =
-              window.matchMedia &&
-              window.matchMedia("(prefers-color-scheme: dark)").matches;
-            document.documentElement.classList.toggle("dark", prefersDark);
-          }
-        } catch (e) {}
+          if (meta) meta.setAttribute("content", effective);
+          document.documentElement.classList.toggle("dark", effective === "dark");
+        } catch (e) {
+          document.documentElement.classList.add("dark");
+        }
       })();
     </script>
-    <title>Atnan Septian Wijanarko | Pengembang Software: App, Web, dan IoT</title>
+    <title>Atnan Septian Wijanarko | Galeri Portofolio 3D Monokrom</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta
       name="description"
-      content="Portofolio pribadi Atnan Septian Wijanarko, mahasiswa Teknik Informatika UMS sejak 2024 yang berfokus pada pengembangan app, web modern, dan IoT."
+      content="Portofolio 3D interaktif monokrom Atnan Septian Wijanarko, mahasiswa Teknik Informatika UMS sejak 2024 yang berfokus pada pengembangan app, web modern, dan IoT."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,400..800;1,6..12,400..600&family=Playfair+Display:ital,wght@0,400..800;1,400..700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Source+Sans+3:wght@400;600;700&family=Syne:wght@700;800&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body class="bg-[#F7F7F5] text-[#0A0A0A] antialiased dark:bg-[#0A0A0A] dark:text-[#FAFAFA]">
+  <body class="bg-[#080808] text-[#F5F5F2] antialiased dark:bg-[#080808] dark:text-[#F5F5F2]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

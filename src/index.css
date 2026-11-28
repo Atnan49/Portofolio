@@ -3,12 +3,12 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-serif: "Playfair Display", Georgia, serif;
-  --font-sans: "Nunito Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Syne", "Montserrat", system-ui, sans-serif;
+  --font-sans: "Source Sans 3", system-ui, -apple-system, sans-serif;
 }
 
 :root {
-  color-scheme: light dark;
+  color-scheme: dark light;
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) {
@@ -66,19 +66,8 @@
   border: 0;
 }
 
-.gsap-split-line {
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
-}
-
-.field-control:user-invalid {
-  border-color: #0A0A0A;
-  box-shadow: inset 0 0 0 1px #0A0A0A;
-}
-
-.dark .field-control:user-invalid {
-  border-color: #FAFAFA;
-  box-shadow: inset 0 0 0 1px #FAFAFA;
+.font-display {
+  font-family: var(--font-display);
 }
 
 /* Top-layer scroll containment and entry/exit animation for mobile drawer */
@@ -89,9 +78,9 @@ dialog:modal {
 dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background-color: rgba(10, 10, 10, 0);
+  background-color: rgba(8, 8, 8, 0);
   transition-property: background-color, display, overlay;
-  transition-duration: 0.25s;
+  transition-duration: 0.24s;
   transition-timing-function: ease-out;
   transition-behavior: allow-discrete;
 }
@@ -99,7 +88,7 @@ dialog::backdrop {
 dialog.mobile-drawer {
   opacity: 0;
   transition-property: opacity, transform, display, overlay;
-  transition-duration: 0.28s;
+  transition-duration: 0.26s;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   transition-behavior: allow-discrete;
 }
@@ -126,27 +115,21 @@ dialog.mobile-drawer[open]:where(:not([data-closing])) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  dialog.mobile-drawer[open]:where(:not([data-closing])) {
-    @starting-style {
-      opacity: 0;
-    }
-  }
   dialog.mobile-drawer {
-    transition-duration: 0.1s;
+    transition-duration: 0.08s;
   }
 }
 
 dialog.mobile-drawer[open]:where(:not([data-closing]))::backdrop {
-  background-color: rgba(10, 10, 10, 0.65);
+  background-color: rgba(8, 8, 8, 0.72);
   @starting-style {
-    background-color: rgba(10, 10, 10, 0);
+    background-color: rgba(8, 8, 8, 0);
   }
 }
 
-/* Smooth circular/crossfade theme transition when View Transitions API is supported */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 0.32s;
+  animation-duration: 0.3s;
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 

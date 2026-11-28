@@ -11,18 +11,13 @@ import {
 } from "../contact";
 
 describe("theme utilities", () => {
-  it("removes override when toggling back to match system preference", () => {
-    expect(resolveNextStoredScheme("light", "light")).toBe("dark");
-    expect(resolveNextStoredScheme("dark", "light")).toBeNull();
-    expect(resolveNextStoredScheme("dark", "dark")).toBe("light");
-    expect(resolveNextStoredScheme("light", "dark")).toBeNull();
-  });
+  it("defaults to dark gallery on first visit and persists explicit light/dark toggles", () => {
+    expect(resolveEffectiveTheme(null)).toBe("dark");
+    expect(resolveEffectiveTheme("light")).toBe("light");
+    expect(resolveEffectiveTheme("dark")).toBe("dark");
 
-  it("resolves effective theme from stored override or system default", () => {
-    expect(resolveEffectiveTheme(null, "dark")).toBe("dark");
-    expect(resolveEffectiveTheme(null, "light")).toBe("light");
-    expect(resolveEffectiveTheme("light", "dark")).toBe("light");
-    expect(resolveEffectiveTheme("dark", "light")).toBe("dark");
+    expect(resolveNextStoredScheme("dark")).toBe("light");
+    expect(resolveNextStoredScheme("light")).toBe("dark");
   });
 
   it("handles unreadable or invalid storage gracefully", () => {
@@ -42,10 +37,10 @@ describe("theme utilities", () => {
 
     const validStorage = {
       getItem() {
-        return "dark";
+        return "light";
       },
     } as unknown as Storage;
-    expect(readStoredScheme(validStorage)).toBe("dark");
+    expect(readStoredScheme(validStorage)).toBe("light");
   });
 });
 
