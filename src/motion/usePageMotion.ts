@@ -12,6 +12,17 @@ const WALL = "#2b2b2b";
 const SLIT = "polygon(56% 0%, 66% 0%, 46% 100%, 36% 100%)";
 const OPEN = "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)";
 
+/** Selesai saat foto dan huruf siap, atau paling lama 2,5 detik. */
+function whenHeroReady(root: HTMLElement | null): Promise<unknown> {
+  const portrait = root?.querySelector<HTMLImageElement>("[data-hero-portrait] img");
+  const assets = Promise.allSettled([
+    portrait?.decode(),
+    document.fonts.load('1em "Marcellus"'),
+    document.fonts.load('1em "Instrument Sans Variable"'),
+  ]);
+  return Promise.race([assets, new Promise((resolve) => setTimeout(resolve, 2500))]);
+}
+
 /**
  * Semua gerak halaman ada di sini. Keadaan akhir sudah ditulis di CSS, jadi
  * pengunjung yang memilih "kurangi gerakan" langsung mendapat halaman utuh.
@@ -29,17 +40,25 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
         const raf = (time: number) => lenis.raf(time * 1000);
         lenis.on("scroll", ScrollTrigger.update);
         gsap.ticker.add(raf);
-        gsap.ticker.lagSmoothing(0);
 
-        // Pembuka: cahaya masuk, menerangi foto lalu nama
-        gsap
-          .timeline({ defaults: { ease: "power2.inOut" } })
-          .from("[data-sun]", { autoAlpha: 0, xPercent: -38, duration: 2.6, ease: "power3.out" }, 0)
-          .from("[data-hero-portrait] img", { filter: "brightness(0.18)", duration: 2.2 }, 0.15)
-          .from("[data-hero-portrait]", { scale: 1.06, duration: 2.8, ease: "power3.out" }, 0)
-          .fromTo("[data-hero-name]", { "--lit": 0 }, { "--lit": 1, duration: 2.2 }, 0.3)
-          .from("[data-hero-intro]", { autoAlpha: 0, duration: 1.4 }, 1.4)
-          .from("[data-header]", { autoAlpha: 0, duration: 1.2 }, 1.5);
+        // Pembuka: cahaya jatuh ke dinding, foto muncul dari bayangan, lalu nama terbaca.
+        // Ditahan dulu sampai foto dan huruf siap supaya tidak ada yang meloncat.
+        const intro = gsap
+          .timeline({ paused: true, defaults: { ease: "sine.inOut" } })
+          .from("[data-sun]", { autoAlpha: 0, duration: 1.8 }, 0)
+          .from("[data-sun]", { xPercent: -14, duration: 2.6, ease: "power2.out" }, 0)
+          .from("[data-hero-portrait]", { autoAlpha: 0, duration: 1.8 }, 0.25)
+          .fromTo("[data-hero-name]", { "--lit": 0 }, { "--lit": 1, duration: 1.8 }, 0.55)
+          .from("[data-hero-intro]", { autoAlpha: 0, duration: 1.1 }, 1.5)
+          .from("[data-header]", { autoAlpha: 0, duration: 1.1 }, 1.5);
+
+        let active = true;
+        void whenHeroReady(scope.current).then(() => {
+          if (!active) return;
+          // Pengunjung yang masuk di tengah halaman tidak perlu menunggu pembuka
+          if (window.scrollY > window.innerHeight * 0.5) intro.progress(1);
+          else intro.play();
+        });
 
         // Saat digulir, foto tertinggal pelan dan cahaya bergeser seperti hari yang berjalan
         const heroScroll = { trigger: "[data-hero]", start: "top top", end: "bottom top", scrub: true };
@@ -122,6 +141,7 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
         });
 
         return () => {
+          active = false;
           gsap.ticker.remove(raf);
           lenis.destroy();
           gsap.set(document.body, { clearProps: "backgroundColor" });

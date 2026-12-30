@@ -6,9 +6,9 @@ const escapeHtml = (text: string) =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 /**
- * Menulis isi portofolio ke HTML awal, supaya mesin pencari dan pengunjung dengan
- * koneksi lambat sudah bisa membaca sebelum JavaScript selesai dimuat.
- * React mengganti isi #root ini begitu aplikasi berjalan.
+ * Menulis isi portofolio ke HTML awal untuk mesin pencari dan browser tanpa JavaScript.
+ * Pengunjung biasa tidak melihatnya (lihat .static-content di index.html), dan React
+ * menggantinya begitu aplikasi berjalan.
  */
 function staticContent(): Plugin {
   return {
@@ -18,7 +18,7 @@ function staticContent(): Plugin {
         (p) =>
           `<li style="margin-top:1rem"><a href="${escapeHtml(p.liveUrl)}"><strong>${escapeHtml(p.title)}</strong></a><br>${escapeHtml(p.summary)}</li>`
       ).join("");
-      const body = `<main style="max-width:44rem;padding:4.5rem 1.5rem;line-height:1.6">
+      const body = `<main class="static-content" style="max-width:44rem;padding:4.5rem 1.5rem;line-height:1.6">
 <h1 style="font-size:2.5rem;line-height:1.1;font-weight:800">${escapeHtml(profile.fullName)}</h1>
 <p style="margin-top:1rem"><strong>${escapeHtml(profile.role)}</strong></p>
 <p>${escapeHtml(profile.heroIntro)}</p>

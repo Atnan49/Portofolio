@@ -218,6 +218,7 @@ button {
 }
 
 .hero-name {
+  --unlit: transparent;
   width: fit-content;
   padding-bottom: 0.08em;
   font: 400 clamp(3.1rem, 9.6vw, 10.5rem) / 0.96 var(--display);
