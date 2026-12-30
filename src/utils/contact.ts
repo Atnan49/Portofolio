@@ -47,11 +47,22 @@ export function validateContactForm(values: ContactFormValues): ContactFormError
   return errors;
 }
 
+function composeDraft(values: ContactFormValues): { subject: string; body: string } {
+  const name = values.name.trim();
+  return {
+    subject: `Diskusi Proyek dari ${name}`,
+    body: `Nama: ${name}\nEmail: ${values.email.trim()}\n\nPesan:\n${values.message.trim()}`,
+  };
+}
+
 export function buildMailtoHref(recipient: string, values: ContactFormValues): string {
-  const cleanName = values.name.trim();
-  const cleanEmail = values.email.trim();
-  const cleanMessage = values.message.trim();
-  const subject = `Diskusi Proyek dari ${cleanName}`;
-  const body = `Nama: ${cleanName}\nEmail: ${cleanEmail}\n\nPesan:\n${cleanMessage}`;
+  const { subject, body } = composeDraft(values);
   return `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+/** Cadangan untuk pengunjung yang tidak punya aplikasi email bawaan. */
+export function buildGmailHref(recipient: string, values: ContactFormValues): string {
+  const { subject, body } = composeDraft(values);
+  const params = new URLSearchParams({ view: "cm", fs: "1", to: recipient, su: subject, body });
+  return `https://mail.google.com/mail/?${params}`;
 }

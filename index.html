@@ -1,38 +1,30 @@
 <!doctype html>
-<html lang="id" class="dark">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="dark light" />
-    <script>
-      (function () {
-        try {
-          var stored = localStorage.getItem("color-scheme");
-          var effective = stored === "light" || stored === "dark" ? stored : "dark";
-          var meta = document.querySelector('meta[name="color-scheme"]');
-          if (meta) meta.setAttribute("content", effective);
-          document.documentElement.classList.toggle("dark", effective === "dark");
-        } catch (e) {
-          document.documentElement.classList.add("dark");
-        }
-      })();
-    </script>
-    <title>Atnan Septian Wijanarko | Galeri Portofolio 3D Monokrom</title>
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#2b2b2b" />
+    <title>Atnan Septian Wijanarko | Pengembang Aplikasi, Web, dan IoT</title>
+    <link rel="canonical" href="https://www.atnan.my.id/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta
       name="description"
-      content="Portofolio 3D interaktif monokrom Atnan Septian Wijanarko, mahasiswa Teknik Informatika UMS sejak 2024 yang berfokus pada pengembangan app, web modern, dan IoT."
+      content="Portofolio Atnan Septian Wijanarko, mahasiswa Teknik Informatika UMS. Karya: aplikasi kasir BukuKasir, situs PARTI HIMATIF UMS, dan media belajar interaktif."
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:url" content="https://www.atnan.my.id/" />
+    <meta property="og:title" content="Atnan Septian Wijanarko" />
+    <meta property="og:description" content="Pengembang aplikasi, web, dan IoT. Lihat karya terbarunya." />
+    <meta property="og:image" content="https://www.atnan.my.id/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
-  <body class="bg-[#080808] text-[#F5F5F2] antialiased dark:bg-[#080808] dark:text-[#F5F5F2]">
-    <div id="root"></div>
+  <body style="background:#2b2b2b;color:#f1f0ec">
+    <div id="root"><!--static-content--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
